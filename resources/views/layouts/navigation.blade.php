@@ -18,6 +18,15 @@
                     <x-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.index')">
                         {{ __('Category') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('items.index')" :active="request()->routeIs('items.index')">
+                        {{ __('Product') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('master.transaction')" :active="request()->routeIs('master.transaction')">
+                        {{ __('History') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('shopping.cart')" :active="request()->routeIs('shopping.cart')">
+                        {{ __('Showcase') }}
+                    </x-nav-link>
                 </div>
             </div>
 

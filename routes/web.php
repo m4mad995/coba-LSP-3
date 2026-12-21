@@ -2,7 +2,10 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ItemController;
+use App\Http\Controllers\ShoppingCartController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -14,6 +17,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::resource('categories', CategoryController::class)
         ->only(['index', 'store', 'update', 'destroy']);
+
+    Route::resource('items', ItemController::class)
+        ->only(['index', 'store', 'update', 'destroy']);
+
+    Route::get('/master-transaction', [TransactionController::class, 'index'])->name('master.transaction');
+
+    Route::get('/shoping-cart', [ShoppingCartController::class, 'index'])->name('shopping.cart');
 });
 
 Route::middleware('auth')->group(function () {

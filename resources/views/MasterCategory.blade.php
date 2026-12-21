@@ -37,11 +37,11 @@
                 @endif
 
                 <div class="mb-4">
-                    <label for="name" class="block text-gray-700-700-700 font-semibold mb-2">Nama
+                    <label for="name" class="block text-gray-700 font-semibold mb-2">Nama
                         Kategori
                     </label>
                     <input type="text" name="name" id="name"
-                        class="w-full px-3 py-2 bg-gray-100 border border-gray-500 rounded-md focus:outline-none focus:ring focus:ring-blue-500 focus:border-blue-500 "
+                        class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-blue-500 focus:border-blue-500 "
                         required>
                 </div>
                 <button type="submit"
