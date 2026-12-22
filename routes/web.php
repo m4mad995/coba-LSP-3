@@ -24,6 +24,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/master-transaction', [TransactionController::class, 'index'])->name('master.transaction');
 
     Route::get('/shoping-cart', [ShoppingCartController::class, 'index'])->name('shopping.cart');
+
+    Route::post('/checkout', [TransactionController::class, 'store'])->name('checkout');
+
+    Route::get('/Struk/{transaction}', [TransactionController::class, 'show'])->name('StrukPage');
 });
 
 Route::middleware('auth')->group(function () {

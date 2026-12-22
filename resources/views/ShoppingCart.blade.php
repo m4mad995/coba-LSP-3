@@ -39,7 +39,7 @@
         },
         init() {
             this.$watch('query', () => this.page = 1);
-            this.$watch('categoryId', () => this.Page = 1);
+            this.$watch('categoryId', () => this.page = 1);
         },
         addToCart() {
             this.catalog.filter(i => i.checked).forEach(i => {
@@ -118,12 +118,12 @@
                     </tbody>
                 </table>
                 <div class="mt-3 flex items-center justify-between" x-show="totalPages > 1">
-                    <button type="button" @click="page--" disabled="page === 1"
+                    <button type="button" @click="page--" :disabled="page === 1"
                         class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white rounded-md hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed">
                         sebelumnya
                     </button>
                     <span class="text-sm text-gray-400" x-text="'Halaman ' + page + ' dari ' + totalPages "></span>
-                    <button type="button" @click="page++" disabled="page === totalPages"
+                    <button type="button" @click="page++" :disabled="page === totalPages"
                         class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white rounded-md hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed">
                         berikutnya
                     </button>
@@ -187,8 +187,8 @@
                                         </div>
                                     </td>
                                     <td class="py-2">
-                                        <span x-text="'Rp ' + (item.price * item.qty).toLocaleString('id-Id')"></span>
-                                        <button class="text-red-500 hover:text-red-700 font-bold text-sm leading-none"
+                                        <span x-text="'Rp ' + (item.price * item.qty).toLocaleString('id-ID')"></span>
+                                        <button class="text-red-500 hover:text-red-700 font-bold text-sm leading-none"  @click="removeFromCart(item.id)"
                                             title="Hapus dari keranjang">
                                             &times;
                                         </button>
@@ -202,7 +202,7 @@
                 <div class="bg-white p-4 rounded-lg shadow">
                     <div class="flex justify-between items-center mb-4">
                         <span class="text-gray-600 font-semibold">Total Harga:</span>
-                        <span class="text-gray-600 font-bold" x-text="'Rp ' + total()toLocaleString('id-ID')">Rp
+                        <span class="text-gray-600 font-bold" x-text="'Rp ' + total().toLocaleString('id-ID')">Rp
                             0</span>
                     </div>
                     <form method="POST"
@@ -222,5 +222,4 @@
             </div>
         </div>
     </div>
-</div>
 </x-app-layout>
